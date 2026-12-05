@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ساعة تطوع — تحميل التطبيق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F2;--sand:#EFECE6;--green:#2E7D5B;--red:#D94E4E;--ink:#1E2421;--muted:#55605a;--card:#fff;--line:#e2ddd3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c19;--sand:#222a26;--green:#4fb98a;--red:#e2605f;--ink:#f2efe8;--muted:#aab3ad;--card:#1d2420;--line:#2f3833}}
+:root[data-theme="dark"]{--bg:#171c19;--sand:#222a26;--green:#4fb98a;--red:#e2605f;--ink:#f2efe8;--muted:#aab3ad;--card:#1d2420;--line:#2f3833}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','IBM Plex Sans Arabic',Tahoma,sans-serif;line-height:1.8}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:1.2rem;color:var(--green)}
+nav a{color:var(--ink);text-decoration:none;font-size:.92rem;margin-inline-start:18px}
+nav a:hover{color:var(--green)}
+.hero{padding:56px 0 48px;text-align:center;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:4px 16px;font-size:.85rem;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:14px 0 6px;font-weight:800;line-height:1.25}
+h1 span{color:var(--green)}
+.lead{max-width:640px;margin:0 auto 26px;color:var(--muted);font-size:1.08rem}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:14px 34px;border-radius:12px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(.93)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.sub{display:block;margin-top:14px;color:var(--green);font-weight:600;text-decoration:none}
+.meta{margin-top:18px;font-size:.88rem;color:var(--muted)}
+#warn{display:none;margin:14px auto 0;max-width:460px;background:var(--sand);border:1px solid var(--red);border-radius:10px;padding:8px 14px;font-size:.9rem}
+section{padding:52px 0}
+h2{font-size:1.8rem;margin:0 0 6px}
+.kicker{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.3rem;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.alt{background:var(--sand)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s}
+.step{background:var(--bg);border-radius:14px;padding:20px 20px 20px;border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.note{margin-top:20px;border-inline-start:5px solid var(--red);background:var(--bg);border-radius:10px;padding:14px 18px}
+table{width:100%;border-collapse:collapse;background:var(--sand);border-radius:14px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:.97rem}
+td:first-child{font-weight:600;width:38%}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+code{direction:ltr;unicode-bidi:embed;word-break:break-all;font-size:.82rem}
+.ok{color:var(--green);font-weight:800}
+footer{background:var(--ink);color:#f2efe8;padding:30px 0;text-align:center;font-size:.92rem}
+footer a{color:#9fe0c0;margin:0 10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="logo">ساعة تطوع</span>
+<div><a href="#how">كيف تعمل</a><a href="#install">التثبيت</a><a href="#release">الإصدار</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="badge" id="badge"></span>
+<h1><span>ساعة</span> تطوع</h1>
+<p class="lead">تطوّع في تيميمون كأنك في لعبة ميدانية: مهام حقيقية، رتب وخبرة (XP)، فرق ذكية بأدوار واضحة، تسجيل حضور بالـGPS، ومرشد ميداني بالذكاء الاصطناعي يرافقك.</p>
+<a class="btn" id="dl" href="#" target="_blank" rel="noopener">تحميل ملف APK مباشرة</a>
+<div id="warn">⚠️ لم يتم ضبط رابط Google Drive بعد. عدّل <code>GOOGLE_DRIVE_APK_URL</code> في أعلى الشيفرة.</div>
+<a class="sub" href="#install">خطوات التثبيت على أندرويد ←</a>
+<p class="meta"><span class="ok">✔ نسخة رسمية مباشرة</span> · تُوزَّع عبر Google Drive خلال المرحلة التجريبية</p>
+</div></header>
+
+<section id="how"><div class="wrap">
+<h2>كيف تعمل اللعبة؟</h2>
+<p class="kicker">التطوع كمغامرة جماعية في قلب الصحراء.</p>
+<div class="grid">
+<div class="card"><div class="ic">🏜️</div><h3>مهام ميدانية</h3><p>مهام حقيقية حول الواحات والقصور والفقارات في تيميمون.</p></div>
+<div class="card"><div class="ic">🎖️</div><h3>فئات المتطوعين</h3><p>المنسّق الميداني، المسعف، المؤرّخ، والطليعي — لكل دور مهمته.</p></div>
+<div class="card"><div class="ic">📍</div><h3>حضور بالـGPS</h3><p>تسجيل حضور ضمن النطاق الجغرافي للمهمة، مع إمكانية الانسحاب خلال 24 ساعة.</p></div>
+<div class="card"><div class="ic">🤖</div><h3>المرشد الميداني الذكي</h3><p>مساعد بالذكاء الاصطناعي يوجّهك أثناء المهمة ويجيب عن أسئلتك.</p></div>
+</div></div></section>
+
+<section id="install" class="alt"><div class="wrap">
+<h2>التثبيت على أندرويد</h2>
+<p class="kicker">ثلاث خطوات بسيطة، وتستغرق أقل من دقيقة.</p>
+<div class="steps">
+<div class="step"><h3>حمّل الملف</h3><p>اضغط «تحميل ملف APK مباشرة» ثم افتح الملف من Google Drive أو من مجلد التنزيلات.</p></div>
+<div class="step"><h3>اسمح بالتثبيت</h3><p>إن ظهرت رسالة، اختر «الإعدادات» وفعّل «تثبيت التطبيقات غير المعروفة» للمتصفح أو تطبيق Drive فقط.</p></div>
+<div class="step"><h3>ثبّت وابدأ</h3><p>اضغط «تثبيت» ثم افتح <b>ساعة تطوع</b> وانضم إلى أول مهمة.</p></div>
+</div>
+<div class="note"><b>ملاحظة:</b> يُوزَّع التطبيق حاليًا مباشرة كملف APK عبر Google Drive خلال المرحلة التجريبية، وليس عبر Google Play. حمّله من هذه الصفحة فقط، وأعد إيقاف الإذن بعد التثبيت.</div>
+</div></section>
+
+<section id="release"><div class="wrap">
+<h2>تفاصيل الإصدار</h2>
+<p class="kicker">تحقق من البصمة للتأكد أنك تحمّل النسخة الرسمية.</p>
+<div class="scroll"><table>
+<tr><td>الإصدار</td><td id="v"></td></tr>
+<tr><td>صيغة الملف</td><td>APK</td></tr>
+<tr><td>المنصة</td><td>Android</td></tr>
+<tr><td>حجم الملف</td><td id="sz"></td></tr>
+<tr><td>منطقة التجربة</td><td>ولاية تيميمون</td></tr>
+<tr><td>SHA-256</td><td><code id="sha"></code></td></tr>
+<tr><td>ملاحظات الإصدار</td><td id="notes"></td></tr>
+</table></div>
+</div></section>
+
+<footer><div class="wrap">
+<div><b>ساعة تطوع</b> · مشروع تجريبي في تيميمون، الجزائر</div>
+<p><a href="#how">كيف تعمل</a><a href="#install">التثبيت</a><a href="#release">الإصدار</a></p>
+</div></footer>
+
+<script>
+// ===== الإعدادات: عدّل هنا فقط =====
+const CONFIG = {
+  GOOGLE_DRIVE_APK_URL: "https://drive.google.com/uc?export=download&id=1EQUujUf2YoL1JNgMmUtqV1M_tE1X4RAV",
+  VERSION: "v1.0.0",
+  FILE_SIZE: "—  MB",
+  SHA256: "ضع هنا بصمة SHA-256 للملف",
+  NOTES: "الإصدار التجريبي الأول — نموذج تيميمون"
+};
+// ===================================
+const $ = id => document.getElementById(id);
+$("badge").textContent = CONFIG.VERSION + " • Android APK • نموذج تيميمون";
+$("v").textContent = CONFIG.VERSION;
+$("sz").textContent = CONFIG.FILE_SIZE;
+$("sha").textContent = CONFIG.SHA256;
+$("notes").textContent = CONFIG.NOTES;
+$("dl").href = CONFIG.GOOGLE_DRIVE_APK_URL;
+if (CONFIG.GOOGLE_DRIVE_APK_URL.includes("YOUR_FILE_ID")) {
+  $("dl").addEventListener("click", e => { e.preventDefault(); $("warn").style.display = "block"; });
+}
+</script>
+</body>
+</html>
